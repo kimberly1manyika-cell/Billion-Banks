@@ -1,0 +1,103 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.master.cs" Inherits="Billion_Banks.SiteMaster" %>
+
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head runat="server">
+    <title>Billion Bank</title>
+    <asp:ContentPlaceHolder ID="head" runat="server">
+    </asp:ContentPlaceHolder>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f8f9fa;
+        }
+        .header {
+            background: #6a0dad;
+            color: white;
+            padding: 15px 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #e6d4f7;
+        }
+        .nav {
+            display: flex;
+            gap: 20px;
+        }
+        .nav a {
+            color: white;
+            text-decoration: none;
+            padding: 8px 15px;
+            border-radius: 4px;
+            transition: background 0.3s;
+        }
+        .nav a:hover {
+            background: #7b1fa2;
+        }
+        .main-content {
+            min-height: calc(100vh - 120px);
+            padding: 20px 0;
+        }
+        .footer {
+            background: #4a148c;
+            color: white;
+            text-align: center;
+            padding: 15px 0;
+            margin-top: 20px;
+        }
+        .btn-logout {
+            background: #8e24aa;
+            border: none;
+            padding: 8px 15px;
+            color: white;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .btn-logout:hover {
+            background: #6a1b9a;
+        }
+    </style>
+</head>
+<body>
+    <form id="form1" runat="server">
+        <div class="header">
+            <div class="container">
+                <div class="logo">Billion Bank</div>
+                <asp:Panel ID="pnlAuthenticated" runat="server" Visible="false" CssClass="nav">
+                    <asp:HyperLink ID="lnkDashboard" runat="server" NavigateUrl="~/Pages/Dashboard.aspx">Dashboard</asp:HyperLink>
+                    <asp:HyperLink ID="lnkProfile" runat="server" NavigateUrl="~/Pages/Profile.aspx">My Profile</asp:HyperLink>
+                    <asp:HyperLink ID="lnkTransfers" runat="server" NavigateUrl="~/Pages/Transfers.aspx">Transfers</asp:HyperLink>
+                    <asp:LinkButton ID="lnkLogout" runat="server" CssClass="btn-logout" OnClick="lnkLogout_Click">Log Out</asp:LinkButton>
+                </asp:Panel>
+                <asp:Panel ID="pnlAnonymous" runat="server" Visible="false" CssClass="nav">
+                    <asp:HyperLink ID="lnkLogin" runat="server" NavigateUrl="~/Login.aspx">Sign In</asp:HyperLink>
+                    <asp:HyperLink ID="lnkRegister" runat="server" NavigateUrl="~/Register.aspx">Open Account</asp:HyperLink>
+                    <asp:HyperLink ID="lnkHome" runat="server" NavigateUrl="~/Default.aspx">Home</asp:HyperLink>
+                </asp:Panel>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <asp:ContentPlaceHolder ID="MainContent" runat="server">
+            </asp:ContentPlaceHolder>
+        </div>
+
+        <div class="footer">
+            <div class="container">
+                <p>Billion Bank. All rights reserved.</p>
+            </div>
+        </div>
+    </form>
+</body>
+</html>
